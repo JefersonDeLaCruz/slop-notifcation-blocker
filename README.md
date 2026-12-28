@@ -1,83 +1,46 @@
-# Development Guidelines
+# slop notification blocker
 
-## Git Workflow
+i made this app just to block one annoying notification that i could not get rid of: the carrier
+voicemail one.
 
-- Always check `git status` before starting any task.
-- Review existing changes and respect the current branch.
-- Preserve existing user changes. Never overwrite unrelated work.
-- Follow the repository's existing conventions and structure.
-- Work incrementally and commit changes as logical units.
-- Review `git diff` before staging and committing.
-- Run relevant tests, linting, and build checks before committing.
+idgaf if there is an easier way to do it. it only cost me two prompts and a cup of coffee.
 
-## Commit Strategy
+it's not meant for general use lolol
 
-- Create atomic commits based on individual features, fixes,
-  refactors, or other logical changes.
-- Each commit must have a single, clear purpose.
-- Split unrelated changes into separate commits.
-- Do not wait until the entire task is finished to commit
-  if it contains multiple independent changes.
-- Stage only files relevant to the current commit.
-- Never commit secrets, credentials, or temporary files.
+## what it does
 
-## Commit Messages
+- blocks the voicemail notification **before** it shows up. no sound, no flash, no icon
+- lets you pick any other notification and block that one too
+- keeps a little log of what it blocked, so you can feel powerful
+- no root, no internet permission
+- has a sick logo
 
-Follow the Conventional Commits format:
+## how
 
-- `feat: add user authentication`
-- `fix: resolve session expiration issue`
-- `refactor: simplify database queries`
-- `docs: update installation instructions`
-- `test: add authentication tests`
-- `chore: update dependencies`
-- `perf: optimize database indexing`
-- `style: format source files`
-- `build: update build configuration`
-- `ci: update deployment workflow`
+it snoozes the notification for 10 years. that's it, that's the trick.
 
-Keep commit messages concise, descriptive, and written
-in the imperative mood.
+android remembers the snooze and hides the next ones by itself. see you in 2036.
 
-## Git Identity and Attribution
+## does it work on my phone
 
-- Always use the Git identity configured in the host environment.
-- Respect the effective Git `user.name` and `user.email`.
-- Never modify local or global Git identity settings.
-- Never override the commit author or committer identity.
-- Never add Claude, Anthropic, or any AI as a co-author.
-- Never include AI-related `Co-authored-by` trailers.
-- Never include AI attribution or generated-by signatures
-  in commit messages.
-- If no Git identity is configured, ask the user before proceeding.
+works on my s24 ultra (android 17). needs android 8 or newer. anything else, good luck.
 
-## Repository Safety
+if your voicemail still shows up, use "Pick a notification to block" while it's on screen. if your
+phone gives every voicemail a new id, you're cooked, sorry.
 
-- Never force-push.
-- Never rewrite existing commit history without explicit approval.
-- Never discard uncommitted user changes.
-- Never amend existing commits without explicit approval.
-- Never push to a remote unless explicitly requested.
-- Do not create or switch branches unless requested or required
-  by the repository's established workflow.
+## build it
 
-## Task Execution
+```
+./gradlew :app:assembleDebug
+```
 
-1. Inspect the repository and current Git state.
-2. Identify the required changes.
-3. Break the work into logical units.
-4. Implement one logical unit at a time.
-5. Validate the changes.
-6. Review and stage relevant files.
-7. Create an atomic commit.
-8. Repeat until the task is complete.
-9. Summarize the changes, commits, and validation results.
+install it, give it notification access, turn on the switch, done.
 
-create in the case that the folder doesn exits a /docs folder in the root of the project
+**turn the switch off before you uninstall.** android keeps the snooze even without the app, so your
+voicemail notifications would stay hidden until 2036. funny, but don't.
 
-there will be any feature documented, the doc inside that folder gonna be ordered by feat
-for example docs/login/...here it will be login docs related
+## the serious stuff
 
-the goal of that its that the docs has to always represent the most updated state of the project
+it's in [docs](docs), written by someone more professional than me (the ai).
 
-this has to be updated continuisly
+no support, no roadmap, no warranty. if it breaks, it breaks.
