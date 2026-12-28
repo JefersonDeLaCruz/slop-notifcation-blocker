@@ -46,5 +46,6 @@ Other notifications can be added with the [picker](../block-picker/README.md).
 - Unit tests: `./gradlew :app:testDebugUnitTest`
 - Android 17 emulator, using a stand-in app that posted copies of the Samsung notifications: repeat
   posts, clear and repost, missed call on the same channel, reused ID, reboot and unblocking.
-- On the S24 Ultra, blocking is on and Android stored the snooze for both SIMs. A new voicemail
-  arriving silently there is not confirmed yet.
+- On the S24 Ultra, Android diverted a voicemail notification for each SIM before posting it
+  (2026-12-28 00:22). Both came at the same second, so they may be the phone refreshing its
+  notifications rather than new voicemails.
