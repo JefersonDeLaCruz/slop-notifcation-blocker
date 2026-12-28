@@ -1,4 +1,4 @@
-package com.example.myapplication
+package dev.notifirewall
 
 import org.junit.Test
 
