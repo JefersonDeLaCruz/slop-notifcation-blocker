@@ -7,6 +7,7 @@ import android.os.Build
 import android.os.Bundle
 import android.provider.Settings
 import androidx.activity.ComponentActivity
+import androidx.activity.compose.BackHandler
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
 import androidx.compose.foundation.layout.Arrangement
@@ -21,6 +22,7 @@ import androidx.compose.foundation.selection.toggleable
 import androidx.compose.material3.Button
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Switch
 import androidx.compose.material3.Text
@@ -46,6 +48,7 @@ import kotlinx.coroutines.withContext
 class MainActivity : ComponentActivity() {
     private var hasAccess by mutableStateOf(false)
     private var blocking by mutableStateOf(false)
+    private var picking by mutableStateOf(false)
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -55,12 +58,36 @@ class MainActivity : ComponentActivity() {
                 val version by FirewallState.logVersion.collectAsState()
                 var entries by remember { mutableStateOf(emptyList<BlockedNotification>()) }
                 LaunchedEffect(version) {
-                    entries = withContext(Dispatchers.IO) { BlockLog.get(this@MainActivity).recent() }
+                    entries = withContext(Dispatchers.IO) { FirewallDatabase.get(this@MainActivity).recent() }
                 }
-                LogScreen(
+                if (picking) {
+                    val shade by FirewallState.shadeVersion.collectAsState()
+                    var candidates by remember { mutableStateOf(emptyList<Candidate>()) }
+                    var rules by remember { mutableStateOf(emptyList<UserRule>()) }
+                    fun refresh() {
+                        candidates = FirewallListenerService.currentCandidates()
+                        rules = FirewallDatabase.get(this).rules()
+                    }
+                    LaunchedEffect(shade) { refresh() }
+                    BackHandler { picking = false }
+                    PickerScreen(
+                        candidates = candidates,
+                        rules = rules,
+                        onBlock = {
+                            FirewallState.addRule(this, it)
+                            refresh()
+                        },
+                        onUnblock = {
+                            FirewallState.removeRule(this, it.key)
+                            refresh()
+                        },
+                        onBack = { picking = false },
+                    )
+                } else LogScreen(
                     hasAccess = hasAccess,
                     blocking = blocking,
                     entries = entries,
+                    onPick = { picking = true },
                     onGrantAccess = { startActivity(notificationAccessIntent(this)) },
                     onBlockingChange = {
                         blocking = it
@@ -94,6 +121,7 @@ fun LogScreen(
     hasAccess: Boolean,
     blocking: Boolean,
     entries: List<BlockedNotification>,
+    onPick: () -> Unit,
     onGrantAccess: () -> Unit,
     onBlockingChange: (Boolean) -> Unit,
 ) {
@@ -134,6 +162,13 @@ fun LogScreen(
                     )
                 }
                 Switch(checked = blocking, onCheckedChange = null, enabled = hasAccess)
+            }
+            OutlinedButton(
+                onClick = onPick,
+                enabled = hasAccess && blocking,
+                modifier = Modifier.padding(bottom = 12.dp),
+            ) {
+                Text(stringResource(R.string.pick_notification))
             }
             HorizontalDivider()
             if (entries.isEmpty()) {

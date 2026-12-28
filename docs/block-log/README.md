@@ -1,10 +1,11 @@
 # Block log
 
 `MainActivity` shows the blocking switch, a button to grant notification access and the history of
-blocked notifications, newest first. `BlockLog` keeps the history in a local SQLite database.
+blocked notifications, newest first. `FirewallDatabase` keeps the history in a local SQLite database.
 Nothing leaves the device, and app backup is disabled.
 
-Each entry shows the title, text, time and SIM, plus one of:
+Each entry shows the title, text, time and SIM (or app name for picked
+notifications), plus one of:
 
 - **Blocked before it appeared**: Android diverted it before posting.
 - **Already visible when blocked**: it was posted first, so it may have been seen or heard.

@@ -1,10 +1,24 @@
 <resources>
     <string name="app_name">Notification Firewall</string>
-    <string name="access_needed">Allow notification access so the app can block voicemail notifications.</string>
+    <string name="access_needed">Allow notification access so the app can block notifications.</string>
     <string name="grant_access">Allow access</string>
-    <string name="block_voicemail">Block voicemail notifications</string>
-    <string name="block_voicemail_hint">Turn this off before uninstalling the app. Otherwise Android keeps hiding them.</string>
+    <string name="block_voicemail">Block notifications</string>
+    <string name="block_voicemail_hint">Blocks voicemail and anything you pick. Turn this off before uninstalling the app. Otherwise Android keeps hiding them.</string>
     <string name="log_empty">Nothing blocked yet.</string>
     <string name="was_shown">Already visible when blocked</string>
     <string name="blocked_silently">Blocked before it appeared</string>
+    <string name="pick_notification">Pick a notification to block</string>
+    <string name="picker_title">Block this</string>
+    <string name="picker_hint">Pick a notification that is showing now. If yours is not here, come back when it appears.</string>
+    <string name="picker_empty">No notifications to pick right now.</string>
+    <string name="section_blocked">Blocked by you</string>
+    <string name="section_phone">Phone</string>
+    <string name="section_other">Other apps</string>
+    <string name="no_title">(No title)</string>
+    <string name="block">Block</string>
+    <string name="unblock">Unblock</string>
+    <string name="cancel">Cancel</string>
+    <string name="back">Back</string>
+    <string name="confirm_title">Block this notification?</string>
+    <string name="confirm_text">“%1$s” from %2$s will be hidden, now and each time it comes back. Other notifications from %2$s still appear.</string>
 </resources>

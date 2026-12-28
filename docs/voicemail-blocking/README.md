@@ -29,6 +29,8 @@ Captured on a Galaxy S24 Ultra (SM-S928B, Android 17):
 These channels are general SIM channels that Samsung locks, so they cannot be turned off in
 Settings. The rule never matches on the channel name `SIM 1`/`SIM 2`, title or text.
 
+Other notifications can be added with the [picker](../block-picker/README.md).
+
 ## Limits
 
 - The first notification for each key can appear once. If one is already showing when blocking is
@@ -44,4 +46,5 @@ Settings. The rule never matches on the channel name `SIM 1`/`SIM 2`, title or t
 - Unit tests: `./gradlew :app:testDebugUnitTest`
 - Android 17 emulator, using a stand-in app that posted copies of the Samsung notifications: repeat
   posts, clear and repost, missed call on the same channel, reused ID, reboot and unblocking.
-- Not yet verified with blocking turned on on the physical phone.
+- On the S24 Ultra, blocking is on and Android stored the snooze for both SIMs. A new voicemail
+  arriving silently there is not confirmed yet.
