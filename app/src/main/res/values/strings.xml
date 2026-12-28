@@ -1,3 +1,10 @@
 <resources>
     <string name="app_name">Notification Firewall</string>
+    <string name="access_needed">Allow notification access so the app can block voicemail notifications.</string>
+    <string name="grant_access">Allow access</string>
+    <string name="block_voicemail">Block voicemail notifications</string>
+    <string name="block_voicemail_hint">Turn this off before uninstalling the app. Otherwise Android keeps hiding them.</string>
+    <string name="log_empty">Nothing blocked yet.</string>
+    <string name="was_shown">Already visible when blocked</string>
+    <string name="blocked_silently">Blocked before it appeared</string>
 </resources>
